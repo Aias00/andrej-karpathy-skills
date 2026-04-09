@@ -1,6 +1,6 @@
-# Karpathy-Inspired Claude Code Guidelines
+# Karpathy-Inspired Coding Guidelines for Claude Code and Codex
 
-A single `CLAUDE.md` file to improve Claude Code behavior, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls.
+A small set of instruction files and skills to improve coding-agent behavior, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls.
 
 ## The Problems
 
@@ -92,7 +92,39 @@ Strong success criteria let the LLM loop independently. Weak criteria ("make it 
 
 ## Install
 
-**Option A: Claude Code Plugin (recommended)**
+**Option A: Codex skill install**
+
+Clone the repo somewhere under your home directory:
+
+```bash
+git clone https://github.com/Aias00/andrej-karpathy-skills.git ~/.codex/andrej-karpathy-skills
+```
+
+Install the skill into Codex's local skill directory:
+
+```bash
+mkdir -p ~/.codex/skills
+ln -s ~/.codex/andrej-karpathy-skills/skills/karpathy-guidelines ~/.codex/skills/karpathy-guidelines
+```
+
+Restart Codex after creating the symlink. If your setup still relies on the historical `~/.agents/skills` path, you can symlink there instead, but `~/.codex/skills` is the primary target for current installs.
+
+This repo also includes a `.codex-plugin/plugin.json` manifest so the package has Codex-compatible metadata in addition to direct skill installation.
+
+**Option B: `AGENTS.md` (per-project for Codex)**
+
+New project:
+```bash
+curl -o AGENTS.md https://raw.githubusercontent.com/Aias00/andrej-karpathy-skills/main/AGENTS.md
+```
+
+Existing project (append carefully to your existing root guidance):
+```bash
+printf "\n" >> AGENTS.md
+curl https://raw.githubusercontent.com/Aias00/andrej-karpathy-skills/main/AGENTS.md >> AGENTS.md
+```
+
+**Option C: Claude Code Plugin**
 
 From within Claude Code, first add the marketplace:
 ```
@@ -106,17 +138,17 @@ Then install the plugin:
 
 This installs the guidelines as a Claude Code plugin, making the skill available across all your projects.
 
-**Option B: CLAUDE.md (per-project)**
+**Option D: `CLAUDE.md` (per-project for Claude Code)**
 
 New project:
 ```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md
+curl -o CLAUDE.md https://raw.githubusercontent.com/Aias00/andrej-karpathy-skills/main/CLAUDE.md
 ```
 
 Existing project (append):
 ```bash
 echo "" >> CLAUDE.md
-curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
+curl https://raw.githubusercontent.com/Aias00/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
 ```
 
 ## Key Insight
@@ -138,7 +170,7 @@ These guidelines are working if you see:
 
 ## Customization
 
-These guidelines are designed to be merged with project-specific instructions. Add them to your existing `CLAUDE.md` or create a new one.
+These guidelines are designed to be merged with project-specific instructions. Add them to your existing `CLAUDE.md` or `AGENTS.md`, depending on the agent runtime you use.
 
 For project-specific rules, add sections like:
 
